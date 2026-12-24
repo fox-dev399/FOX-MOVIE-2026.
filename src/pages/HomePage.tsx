@@ -106,7 +106,7 @@ export default function HomePage() {
           <div className="mb-3 flex items-end justify-between">
             <h2 className="flex items-center gap-2.5 font-display text-xl font-semibold sm:text-2xl">
               <span className="inline-block h-5 w-1 rounded-full bg-gradient-to-b from-gold-300 to-gold-600" aria-hidden="true" />
-              <span className="gold-text">{micro('play', lang)} · {t('nav.favorites') === 'f' ? '' : ''}{profile?.name}</span>
+              <span className="gold-text">{micro('play', lang)} — {profile?.name}</span>
             </h2>
             <Link to="/historique" className="text-xs font-semibold text-gold-300 hover:text-gold-100">{t('history.title')} →</Link>
           </div>

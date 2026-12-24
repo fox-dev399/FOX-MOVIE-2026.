@@ -19,8 +19,8 @@ function AddToListModal({ open, onClose, card }: { open: boolean; onClose: () =>
   useEffect(() => {
     if (!open) return;
     setLoading(true);
-    http.get<{ playlists: Playlist[] }>('/playlists')
-      .then((r) => setLists(r.playlists || []))
+    http.get<{ items: Playlist[] }>('/playlists')
+      .then((r) => setLists(r.items || []))
       .catch(() => setLists([]))
       .finally(() => setLoading(false));
   }, [open, http]);
