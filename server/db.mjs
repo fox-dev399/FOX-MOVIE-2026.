@@ -311,7 +311,9 @@ export class HttpError extends Error {
 }
 
 /** Ouvre (et initialise si besoin) la base SQLite. */
-export async function openDatabase(file) {
+export const DEFAULT_DB_FILE = process.env.FOX_DB_PATH || path.join(process.cwd(), 'data', 'fox-movie.sqlite');
+
+export async function openDatabase(file = DEFAULT_DB_FILE) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   let driver = null;
   let core = null; // { run, get, all, exec }
