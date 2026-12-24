@@ -14,7 +14,7 @@ import {
   recommendationRails, countryOptions, cardOf, locName, displayCountry, genresOf, playbackOf,
 } from './catalog.mjs';
 import { posterSvg, backdropSvg, stillSvg, logoMarkSvg } from './posters.mjs';
-import { registerAccount, authenticate, requireAuth, requireAdmin } from './auth.mjs';
+import { registerAccount, authenticate, requireAuth, requireAdmin, hashPassword } from './auth.mjs';
 import { searchProvider, importProvider, syncLogs, providerStatus, createUpserter } from './metadata.mjs';
 
 const LANGS_EXPORT = ['fr', 'ht', 'en', 'es', 'pt', 'de', 'it', 'ar'];
@@ -308,9 +308,9 @@ export function createApi(db) {
     const account = db.get('SELECT * FROM profiles WHERE id = ? AND parent_id IS NULL', [req.account.id]);
     authenticate(db, { email: account.email, password: currentPassword });
     if (!newPassword || String(newPassword).length < 8) throw new HttpError(400, 'Le nouveau mot de passe doit contenir au moins 8 caractères.');
-    const { hashPassword } = requireAuth.hashLib || {};
-    void hashPassword;
-    return res.json({ ok: true });
+    const { hash, salt } = hashPassword(newPassword);
+    db.run('UPDATE profiles SET password_hash = ?, password_salt = ? WHERE id = ?', [hash, salt, account.id]);
+    res.json({ ok: true });
   });
 
   /* --------------------------------- Profils --------------------------------- */
