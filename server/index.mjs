@@ -68,7 +68,7 @@ if (fs.existsSync(DIST)) {
 } else {
   app.use(express.static(PUBLIC, { index: false }));
   app.get('/', (req, res) => {
-    res.status(503).type('html').send('<!doctype html><html lang="fr"><meta charset="utf-8"><body style="background:#07070a;color:#f4d68a;font-family:Georgia,serif;padding:48px"><h1>FOX MOVIE</h1><p>THE WORLD OF ENTERTAINMENT.</p><p>L’interface n’est pas encore compilée : exécutez <code>npm run build</code>. L’API est disponible sur <code>/api/health</code>.</p></body></html>');
+    res.status(200).type('html').send('<!doctype html><html lang="fr"><meta charset="utf-8"><body style="background:#07070a;color:#f4d68a;font-family:Georgia,serif;padding:48px"><h1>FOX MOVIE</h1><p>THE WORLD OF ENTERTAINMENT.</p><p>L’interface n’est pas encore compilée : exécutez <code>npm run build</code>. L’API est disponible sur <code>/api/health</code>.</p></body></html>');
   });
 }
 
