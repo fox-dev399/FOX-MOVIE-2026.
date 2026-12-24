@@ -347,10 +347,10 @@ export function seedCatalog(db) {
       const popularity = 40 + (h % 60);
       const runtime = 88 + (h % 52);
       const i18n = {
-        title: { fr: title, en: title, es: title, pt: title, de: title, it: title, ar: title },
+        title: { fr: title, en: title, es: title, pt: title, de: title, it: title, ar: title, ht: title },
         overview: fullSynopsis(entry, idx),
       };
-      const director = addCredits('movie', id, lang, title, 'director');
+      addCredits('movie', id, lang, title, 'director');
       db.run(
         `INSERT INTO movies (id, slug, category_id, title, i18n, release_date, runtime_minutes, country, original_language, content_rating, vote_average, popularity, subcategory, status, source_provider, created_at, updated_at)
          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -358,8 +358,7 @@ export function seedCatalog(db) {
       );
       addGenres('movie', id, genres.split('|'));
       addVideoBundle('movie', id);
-      db.run('INSERT INTO movie_directors_meta (key) VALUES (?) ON CONFLICT DO NOTHING', []).catch?.(() => {});
-      return { id, director, rating, popularity };
+      return { id, slug, rating, popularity };
     };
 
     const insertSeriesLike = (catId, entry) => {
@@ -370,8 +369,9 @@ export function seedCatalog(db) {
       const rating = Math.round((6.8 + (h % 25) / 10) * 10) / 10;
       const popularity = 45 + (h % 55);
       const i18n = {
-        title: { fr: title, en: title, es: title, pt: title, de: title, it: title, ar: title },
+        title: { fr: title, en: title, es: title, pt: title, de: title, it: title, ar: title, ht: title },
         overview: fullSynopsis(entry, seriesSeq),
+        extra_titles: forcedKind ? { fr: title, en: title } : undefined,
       };
       addCredits('series', id, lang, title, 'director');
       const seasonCount = sub === 'film-animation' ? 0 : 2 + (h % 2);
