@@ -168,13 +168,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [refreshFavorites]);
 
-  // Démarrage : configuration + session + favoris en parallèle.
+  // Configuration localisée (catégories, genres, langues, fournisseurs) : rechargée à chaque changement de langue.
+  useEffect(() => {
+    let alive = true;
+    get<Config>('/config', { lang }, { lang }).then((c) => { if (alive) setConfig(c); }).catch(() => {});
+    return () => { alive = false; };
+  }, [lang]);
+
+  // Démarrage : session + favoris.
   useEffect(() => {
     let alive = true;
     (async () => {
-      const cfgP = get<Config>('/config', { lang: langRef.current }, { lang: langRef.current }).then((c) => { if (alive) setConfig(c); }).catch(() => {});
-      const authP = reloadAuth();
-      await Promise.all([cfgP, authP]);
+      await reloadAuth();
       if (alive) setBooting(false);
     })();
     return () => { alive = false; };
